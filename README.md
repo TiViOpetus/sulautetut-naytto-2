@@ -23,7 +23,7 @@ DHT22(tai muu vastaava lämpötila- ja ilmankosteusanturi) mittaa ympäröivää
 
 ### Osio2:
 
-Lisää kytkentään LCD-näyttö(tai halutessasi OLED-näyttö). Näytön ensimmäisellä rivillä tulee näkyä mitattu lämppötila ja toisella rivillä mitattu ilmankosteus. Ilmankosteuden perässä täytyy tulostua myös teksti AUKI/KIINNI sen mukaan onko kaapin tuuletusluukku auki vai kiinni. Eli:
+Lisää kytkentään LCD-näyttö(tai halutessasi OLED-näyttö). Näytön ensimmäisellä rivillä tulee näkyä mitattu lämpötila ja toisella rivillä mitattu ilmankosteus. Ilmankosteuden perässä täytyy tulostua myös teksti AUKI/KIINNI sen mukaan onko kaapin tuuletusluukku auki vai kiinni. Eli:
 
 ```
 Lampo: 26.5 C
