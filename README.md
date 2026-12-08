@@ -1,6 +1,10 @@
 # Osaamisen näyttö: Ohjelmistokehittäjänä toimiminen sulautettujen järjestelmien parissa
 
-Toteuta ESP32-mikrokontrollerilla alla kuvatun kaltainen "valvontajärjestelmä" esim. kasvihuoneeseen tai muuhun tilaan jonka lämpötilan tulisi pysyä tiettyjen raja-arvojen välissä. Voit siis ajatella servomoottorin liikkeen olevan esim. kasvihuoneen ikkunan avaava tai sulkeva liike.
+Toteuta ESP32-mikrokontrollerilla kuivauskaapin tai muun vastaavan tilan olosuhteita valvova ja ilmanvaihtoa ohjaava järjestelmä.
+
+Voit ajatella servomoottorin liikuttavan esimerkiksi kuivauskaapin ilmanvaihtoluukkua. Järjestelmän tehtävänä on seurata kaapin lämpötilaa ja ilmankosteutta sekä ohjata ilmanvaihtoa mittaustulosten perusteella.
+
+Järjestelmän käyttäjä pystyy muuttamaan haluttuja raja-arvoja laitteen painikkeilla tai joystickilla. Käyttäjän tekemät muutokset tallennetaan pysyvästi, jotta ne säilyvät myös laitteen uudelleenkäynnistyksen jälkeen.
 
 Tarvitset näyttöä varten:
 - ESP32
@@ -15,24 +19,78 @@ Alta löytyvät eri osiot summautuvat myös arvioinnissa, eli mitä enemmän osi
 
 ### Osio1:
 
-DHT22(tai muu vastaava lämpötila- ja ilmankosteusanturi) mittaa ympäröivää lämpötilaa ja ilmankosteutta. Kun ympäristö saavuttaa tietyn rajalämpötilan (esim. 30 astetta celsiusta), ESP32 ohjaa servomoottorin "auki"-asentoon. Kun taas lämpötila palaa takaisin alle määritellyn raja-arvon(esim. 25 astetta celsiusta), servomoottori ohjataan takaisin kiinni.
+DHT22(tai muu vastaava lämpötila- ja ilmankosteusanturi) mittaa ympäröivää lämpötilaa ja ilmankosteutta. Kun ilmankosteus nousee yli 70 %, servomoottori avaa ilmanvaihtoluukun. Vastaavasti kun ilmankosteus laskee alle 60 %, sulkee servo ilmanvaihtoluukun jos se on auki. Huomioi, että järjestelmässä on kaksi erillistä raja-arvoa. Tämä estää servomoottoria jatkuvasti liikkumasta edestakaisin, jos ilmankosteus vaihtelee asetetun raja-arvon läheisyydessä. 
 
 ### Osio2:
 
-Lisää kytkentään LCD-näyttö(tai halutessasi OLED-näyttö). Näytössä tulee tulostua ensimmäiselle riville jatkuvasti teksti "Kasvihuonevalvonta". Toiselle riville tulostuu mitattu lämpötila, ja kun lämpötila saavuttaa osiossa 1 saavutetun ylä- tai alarajan, tulostaa se 5 sekunnin ajan esim. "HÄLYTYS" tai "Hälytys ohi" jonka jälkeen kakkosriville tulostuu mitattu lämpötila.
+Lisää kytkentään LCD-näyttö(tai halutessasi OLED-näyttö). Näytön ensimmäisellä rivillä tulee näkyä mitattu lämppötila ja toisella rivillä mitattu ilmankosteus. Ilmankosteuden perässä täytyy tulostua myös teksti AUKI/KIINNI sen mukaan onko kaapin tuuletusluukku auki vai kiinni. Eli:
+
+----------------------
+Lampo: 26.5 C
+Kosteus: 67% KIINNI
+----------------------
+
+Kun ilmanvaihto käynnistyy, näytöllä tulee näkyä tästä ilmoitus 3-5 sekunnin ajan. Esimerkiksi:
+
+----------------------
+ILMANVAIHTO 
+AKTIIVINEN
+----------------------
+
+Tämän jälkeen näyttö palautuu takaisin mittaustietojen ja luukun tilan esittämiseen.
 
 ### Osio3:
 
-Lisää kytkentään joko Joystick-ohjain tai esim. 2-3 painonappia. Kun painonappeja painetaan "ylös" tai "alas" (tai Joystickia ohjataan ylös/alas), muuttuu aiemmin määritelty lämpötilan yläraja-arvo. Eli jos laitteen käynnistyessä yläraja on 30C, niin yksi painallus ylöspäin kasvattaa arvoa aina yhdellä. Sama toiminta Joystickin kanssa. Mieti molempien kanssa kuitenkin sitä, kuinka nopeasti luku muuttuu suuremmaksi/pienemmäksi jos nappia pidetään pitkään pohjassa tai joystick osoittaa ylöspäin pitkään. Kun raja-arvoa muutetaan, se tulostuu LCD-näytölle esim. näin "MAX: 33C" esim. 1 sekunnin ajan.
+Lisää järjestelmään painonapit tai joystick, joiden avulla käyttäjä voi muuttaa ilmanvaihdon toimintaan vaikuttavia kosteusrajoja ja toteuta vähintään seuraavat toiminnot:
+
+- Ylös-painikkeella(tai joystick-ylös) nostetaan kosteuden ylärajaa
+- Alas-painikkeella(tai joystick-alas) lasketaan kosteuden ylärajaa
+- Yksi painallus muuttaa arvoa esimerkiksi yhdellä prosenttiyksiköllä
+
+Huomioi myös painikkeen pitkä painallus. Mieti, kuinka toteutat sen, ettei arvo muutu liian nopeasti tai liian hitaasti. Kun käyttäjä muuttaa arvoa, näytöllä tulee näkyä uusi asetus esimerkiksi kahden sekunnin ajan. Esimerkiksi:
+
+----------------------
+KOSTEUSRAJA
+MAX: 75 %
+----------------------
+
+Esimerkiksi:
 
 ### Osio4:
 
-Lisää joystickin tai yhden ylimääräisen painonapin toimintaan vielä seuraava: Kun nappia tai joystickin painiketta painetaan, vaihtaa se muutettavaksi raja-arvoksi alarajan tai ylärajan. Tällä mahdollistat että käyttäjä voi muuttaa molempia raja-arvoja. Kun alarajaa muutetaan, tulostuu näytölle esim. "MIN: 22C". 
+Lisää käyttäjän mahdollisuuksiin myös lämpötilan ylärajan muuttaminen. Toteuta painikkeella tai joystickin painikkeella toiminto, jolla käyttäjä voi vaihtaa muutettavaa asetusta kosteuden ylärajan ja lämpötilan ylärajan välillä.
+
+Esimerkiksi:
+
+- Ensimmäisellä asetuksella muutetaan kosteuden ylärajaa
+- Toisella asetuksella muutetaan lämpötilan ylärajaa
+
+Kun lämpötila ylittää asetetun ylärajan, järjestelmän tulee avata ilmanvaihtoluukku lämpötilasta riippumatta. Ilmanvaihtoluukku pysyy auki, kunnes lämpötila laskee riittävästi asetetun raja-arvon alapuolelle.
+
+Esimerkiksi:
+
+Lämpötilan yläraja on 35 °C.
+Kun lämpötila nousee yli 35 °C, luukku avataan.
+Kun lämpötila laskee alle 32 °C, luukun ohjaus palautuu normaaliin kosteuden perusteella tapahtuvaan toimintaan.
+Näin järjestelmässä on kaksi erillistä ohjaustarvetta, jotka voivat vaikuttaa samaan servomoottoriin.
+
+Kun käyttäjä muuttaa lämpötilan ylärajaa, näytöllä tulee näkyä esimerkiksi:
+
+----------------------
+LAMPOTILAHALYTYS
+MAX: 35 C
+----------------------
 
 ### Osio5:
 
-Käyttäjän tekemät muutokset ylä- ja alarajaksi säilyvät vaikka laitteesta käytetään virrat pois. Kun laite uudelleen käynnistyy kun USB-johto tai muu virtalähde kytketään, laite osaa hakea tallennetut arvot valitsemastasi tallennuspaikasta. Näytä käytössä olevat raja-arvot näytöllä esim. 5 sekunnin ajan kun laite käynnistyy esimerkiksi näytön 2:lla rivillä "MIN: 5C MAX: 30C" 
+Toteuta järjestelmään käyttäjän muuttamien raja-arvojen tallentaminen, eli tutki millä tavalla voisit tallentaa laitteella ilmankosteuden ja lämpötilan raja-arvot niin että ne pysyvät tallessa myös silloin kun laitteesta käytetään virrat pois ja/tai USB-johto irroitetaan. Tallenna ainakin toinen edellisten osioiden raja-arvoista.
 
+Kun laitteesi käynnistyy, näytä 3-5 sekunnin ajan ruudulla mitkä asetetut raja-arvot ovat. Eli esim:
+
+----------------------
+PALAUTETTU
+KOST: 75% LAMP: 35C
+----------------------
 
 ## Tehtävän palautukset
 
