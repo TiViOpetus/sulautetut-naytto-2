@@ -19,7 +19,7 @@ Alta löytyvät eri osiot summautuvat myös arvioinnissa, eli mitä enemmän osi
 
 ### Osio1:
 
-DHT22(tai muu vastaava lämpötila- ja ilmankosteusanturi) mittaa ympäröivää lämpötilaa ja ilmankosteutta. Kun ilmankosteus nousee yli 70 %, servomoottori avaa ilmanvaihtoluukun. Vastaavasti kun ilmankosteus laskee alle 60 %, sulkee servo ilmanvaihtoluukun jos se on auki. Huomioi, että järjestelmässä on kaksi erillistä raja-arvoa. Tämä estää servomoottoria jatkuvasti liikkumasta edestakaisin, jos ilmankosteus vaihtelee asetetun raja-arvon läheisyydessä. 
+DHT22(tai muu vastaava lämpötila- ja ilmankosteusanturi) mittaa ympäröivää lämpötilaa ja ilmankosteutta. Kun ilmankosteus nousee yli 70 %, servomoottori avaa ilmanvaihtoluukun. Vastaavasti kun ilmankosteus laskee alle 60 %, sulkee servo ilmanvaihtoluukun jos se on auki. Huomioi, että järjestelmässä on kaksi erillistä raja-arvoa(MIN ja MAX). Tämä estää servomoottoria jatkuvasti liikkumasta edestakaisin, jos ilmankosteus vaihtelee asetetun raja-arvon läheisyydessä. 
 
 ### Osio2:
 
