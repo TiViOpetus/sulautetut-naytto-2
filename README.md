@@ -97,7 +97,7 @@ KOST: 75% LAMP: 35C
 
 1. **src**-kansioon toteuttamasi lähdekoodi, eli **.ino**-tiedosto ja mikäli teit enemmän koodia ylimääräisiin **.cpp** ja *.h" -tiedostoihin, palauta myös ne sinne
   - Lue kansiosta löytyvä README.md, löydät sieltä lisätietoja
-2. **schematics**-kansioon Fritzingillä tai muulla sovelluksella toteutettu kytkentäkaavio ja valokuva lopullisesta kytkennästä
+2. **schematics**-kansioon Fritzingillä, Wokwilla tai muulla sovelluksella toteutettu kytkentäkaavio ja valokuva lopullisesta kytkennästä
   - Lue kansiosta löytyvä README.md, löydät sieltä lisätietoja
 
 
