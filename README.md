@@ -80,6 +80,7 @@ Kun käyttäjä muuttaa lämpötilan ylärajaa, näytöllä tulee näkyä esimer
 LAMPOTILAHALYTYS
 MAX: 35 C
 ```
+HUOMAA tässä osiossa että sinun täytyy toteuttaa tässä myös servon ohjaus mikäli lämpötilan yläraja saavutetaan ja se on huomioitava niin ettei kosteuden alarajan saavuttaminen vielä palauta tuuletusta kiinni, mikäli lämpötila on yli raja-arvon.
 
 ### Osio5:
 
