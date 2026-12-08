@@ -25,17 +25,17 @@ DHT22(tai muu vastaava lämpötila- ja ilmankosteusanturi) mittaa ympäröivää
 
 Lisää kytkentään LCD-näyttö(tai halutessasi OLED-näyttö). Näytön ensimmäisellä rivillä tulee näkyä mitattu lämppötila ja toisella rivillä mitattu ilmankosteus. Ilmankosteuden perässä täytyy tulostua myös teksti AUKI/KIINNI sen mukaan onko kaapin tuuletusluukku auki vai kiinni. Eli:
 
-----------------------
+```
 Lampo: 26.5 C
 Kosteus: 67% KIINNI
-----------------------
+```
 
 Kun ilmanvaihto käynnistyy, näytöllä tulee näkyä tästä ilmoitus 3-5 sekunnin ajan. Esimerkiksi:
 
-----------------------
+```
 ILMANVAIHTO 
 AKTIIVINEN
-----------------------
+```
 
 Tämän jälkeen näyttö palautuu takaisin mittaustietojen ja luukun tilan esittämiseen.
 
@@ -49,10 +49,10 @@ Lisää järjestelmään painonapit tai joystick, joiden avulla käyttäjä voi 
 
 Huomioi myös painikkeen pitkä painallus. Mieti, kuinka toteutat sen, ettei arvo muutu liian nopeasti tai liian hitaasti. Kun käyttäjä muuttaa arvoa, näytöllä tulee näkyä uusi asetus esimerkiksi kahden sekunnin ajan. Esimerkiksi:
 
-----------------------
+```
 KOSTEUSRAJA
 MAX: 75 %
-----------------------
+```
 
 Esimerkiksi:
 
@@ -76,10 +76,10 @@ Näin järjestelmässä on kaksi erillistä ohjaustarvetta, jotka voivat vaikutt
 
 Kun käyttäjä muuttaa lämpötilan ylärajaa, näytöllä tulee näkyä esimerkiksi:
 
-----------------------
+```
 LAMPOTILAHALYTYS
 MAX: 35 C
-----------------------
+```
 
 ### Osio5:
 
@@ -87,10 +87,10 @@ Toteuta järjestelmään käyttäjän muuttamien raja-arvojen tallentaminen, eli
 
 Kun laitteesi käynnistyy, näytä 3-5 sekunnin ajan ruudulla mitkä asetetut raja-arvot ovat. Eli esim:
 
-----------------------
+```
 PALAUTETTU
 KOST: 75% LAMP: 35C
-----------------------
+```
 
 ## Tehtävän palautukset
 
